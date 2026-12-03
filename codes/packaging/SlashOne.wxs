@@ -1,0 +1,26 @@
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <!-- Version 由 build.cmd 从 SlashOne.csproj 读取后通过 -d Version= 传入，改版本号只需改 csproj -->
+  <Package Name="SlashOne" Manufacturer="SlashOne" Version="$(var.Version)" UpgradeCode="E8B123BE-FE41-4483-8466-B9BC8E4BE265" Scope="perUser">
+    <MajorUpgrade DowngradeErrorMessage="A newer version of SlashOne is already installed." />
+    <MediaTemplate EmbedCab="yes" CompressionLevel="medium" />
+    <Icon Id="AppIcon" SourceFile="SlashOne.ico" />
+    <Property Id="ARPPRODUCTICON" Value="AppIcon" />
+    <StandardDirectory Id="LocalAppDataFolder">
+      <Directory Id="ProgramsDir" Name="Programs">
+        <Directory Id="INSTALLFOLDER" Name="SlashOne" />
+      </Directory>
+    </StandardDirectory>
+    <StandardDirectory Id="StartupFolder" />
+    <StandardDirectory Id="ProgramMenuFolder" />
+    <Feature Id="Application" Title="SlashOne" Level="1">
+      <Component Directory="INSTALLFOLDER" Id="DesktopApp" Guid="EAF70FA9-CD37-4FBD-86BB-22E86BE8BE21">
+        <File Id="AppExe" Source="obj/publish-win-x64/SlashOne.exe">
+          <Shortcut Id="StartupShortcut" Directory="StartupFolder" Name="SlashOne" WorkingDirectory="INSTALLFOLDER" />
+          <Shortcut Id="MenuShortcut" Directory="ProgramMenuFolder" Name="SlashOne" WorkingDirectory="INSTALLFOLDER" />
+        </File>
+        <RegistryValue Root="HKCU" Key="Software\SlashOne\Installer" Name="Installed" Value="1" Type="integer" KeyPath="yes" />
+        <RemoveFolder Id="RemoveInstallDir" Directory="INSTALLFOLDER" On="uninstall" />
+      </Component>
+    </Feature>
+  </Package>
+</Wix>
