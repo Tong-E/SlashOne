@@ -1,5 +1,6 @@
-# SlashOne![Uploading logoslash.png…]()
+<img src="logo.png" align="right" width="170" alt="SlashOne logo">
 
+# SlashOne
 
 **中文** | [English](#english)
 

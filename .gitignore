@@ -10,3 +10,6 @@ release*/
 .vs/
 *.user
 *.suo
+
+# 本地工具数据（不属于项目源码）
+.workbuddy/
