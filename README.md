@@ -8,6 +8,10 @@
 
 SlashOne 直接操作 Windows Shell 的原生桌面视图，让桌面上的图标真的移动到位，而不是用一层自制面板盖住桌面。文件的路径、名称、内容始终不变。
 
+<p align="center">
+  <img src="demo.gif" width="700" alt="SlashOne 演示：散乱的桌面图标按类型归入四个区域，一键整理，一键回退">
+</p>
+
 ---
 
 ## 目录
@@ -210,6 +214,10 @@ codes\Run-SlashOne.cmd
 **Tidy your desktop into regions you define, in one click. Undo it with another.**
 
 SlashOne drives the Windows Shell desktop view directly, so the icons on your desktop actually move into place. Nothing is drawn on top of the desktop, and no file is touched.
+
+<p align="center">
+  <img src="demo.gif" width="700" alt="SlashOne demo: scattered desktop icons sorted into four regions, tidied in one click and restored in another">
+</p>
 
 ---
 
